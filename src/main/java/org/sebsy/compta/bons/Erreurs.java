@@ -1,0 +1,31 @@
+package org.sebsy.compta.bons;
+
+import java.util.HashMap;
+import org.springframework.http.*;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+
+@RestControllerAdvice
+class Erreurs extends ResponseEntityExceptionHandler {
+
+    @ExceptionHandler
+    ProblemDetail introuvable(Introuvable e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
+    @ExceptionHandler
+    ProblemDetail conflit(Conflit e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        var champs = new HashMap<String, String>();
+        e.getFieldErrors().forEach(f -> champs.put(f.getField(), f.getDefaultMessage()));
+        e.getBody().setProperty("champs", champs);
+        return handleExceptionInternal(e, e.getBody(), headers, status, request);
+    }
+}

@@ -6,3 +6,15 @@ POST http://localhost:8081/api/bons
 Content-Type: application/json
 
 {"fournisseurId":3,"lignes":[{"articleId":6,"quantite":20},{"articleId":8,"quantite":2}]}
+
+### Jalon 3 : quantité nulle, 400
+POST http://localhost:8081/api/bons
+Content-Type: application/json
+
+{"fournisseurId":3,"lignes":[{"articleId":6,"quantite":0}]}
+
+### Article d'un autre fournisseur, 409
+POST http://localhost:8081/api/bons
+Content-Type: application/json
+
+{"fournisseurId":3,"lignes":[{"articleId":1,"quantite":1}]}

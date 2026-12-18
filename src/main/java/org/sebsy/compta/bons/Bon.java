@@ -33,6 +33,8 @@ class Bon {
     void ajouterLigne(Article article, int quantite) {
         if (!article.fournisseur.id.equals(fournisseur.id))
             throw new Conflit("L'article " + article.ref + " est vendu par un autre fournisseur");
+        if (lignes.stream().anyMatch(l -> l.article.id.equals(article.id)))
+            throw new Conflit("L'article " + article.ref + " est présent sur deux lignes");
         lignes.add(new Ligne(this, article, quantite));
     }
 
