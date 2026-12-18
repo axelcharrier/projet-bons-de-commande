@@ -1,0 +1,2 @@
+### Jalon 1 : lire un bon
+GET http://localhost:8081/api/bons/3
