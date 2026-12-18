@@ -1,2 +1,8 @@
 ### Jalon 1 : lire un bon
 GET http://localhost:8081/api/bons/3
+
+### Jalon 2 : créer un bon
+POST http://localhost:8081/api/bons
+Content-Type: application/json
+
+{"fournisseurId":3,"lignes":[{"articleId":6,"quantite":20},{"articleId":8,"quantite":2}]}

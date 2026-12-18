@@ -20,6 +20,14 @@ class Ligne {
     @Column(name = "qte")
     int quantite;
 
+    protected Ligne() {}
+
+    Ligne(Bon bon, Article article, int quantite) {
+        this.bon = bon;
+        this.article = article;
+        this.quantite = quantite;
+    }
+
     BigDecimal getMontant() {
         return article.prix.multiply(BigDecimal.valueOf(quantite));
     }
