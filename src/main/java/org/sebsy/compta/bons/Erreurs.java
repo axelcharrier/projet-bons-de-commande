@@ -2,6 +2,7 @@ package org.sebsy.compta.bons;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.*;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -27,6 +28,13 @@ class Erreurs extends ResponseEntityExceptionHandler {
         var erreur = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Tri impossible");
         erreur.setProperty("champs", Map.of("sort", "propriété inconnue : " + e.getPropertyName()));
         return erreur;
+    }
+
+    /** Deux créations simultanées ont pris le même numéro : il suffit de réessayer. */
+    @ExceptionHandler
+    ResponseEntity<ProblemDetail> numeroDejaPris(DataIntegrityViolationException e) {
+        return ResponseEntity.status(503).header(HttpHeaders.RETRY_AFTER, "1")
+                .body(ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, "Numéro déjà pris, réessayez"));
     }
 
     @Override
