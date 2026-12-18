@@ -18,3 +18,9 @@ POST http://localhost:8081/api/bons
 Content-Type: application/json
 
 {"fournisseurId":3,"lignes":[{"articleId":1,"quantite":1}]}
+
+### Jalon 4 : les bons d'un fournisseur
+GET http://localhost:8081/api/fournisseurs/3/bons?page=0&size=2
+
+### Tri inconnu, 400
+GET http://localhost:8081/api/fournisseurs/3/bons?sort=inconnu

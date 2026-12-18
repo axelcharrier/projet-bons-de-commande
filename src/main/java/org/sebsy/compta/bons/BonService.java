@@ -2,6 +2,7 @@ package org.sebsy.compta.bons;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,6 +21,11 @@ class BonService {
 
     BonDto lire(int numero) {
         return bons.findByNumero(numero).map(BonDto::of).orElseThrow(() -> new Introuvable("Bon", numero));
+    }
+
+    Page<BonDto> parFournisseur(Long id, Pageable page) {
+        if (!fournisseurs.existsById(id)) throw new Introuvable("Fournisseur", id);
+        return bons.findByFournisseurId(id, page).map(BonDto::of);
     }
 
     BonDto creer(NouveauBon demande) {

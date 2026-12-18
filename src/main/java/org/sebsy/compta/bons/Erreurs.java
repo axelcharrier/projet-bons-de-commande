@@ -1,6 +1,8 @@
 package org.sebsy.compta.bons;
 
 import java.util.HashMap;
+import java.util.Map;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.*;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +20,13 @@ class Erreurs extends ResponseEntityExceptionHandler {
     @ExceptionHandler
     ProblemDetail conflit(Conflit e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    @ExceptionHandler
+    ProblemDetail triInconnu(PropertyReferenceException e) {
+        var erreur = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Tri impossible");
+        erreur.setProperty("champs", Map.of("sort", "propriété inconnue : " + e.getPropertyName()));
+        return erreur;
     }
 
     @Override

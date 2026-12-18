@@ -2,6 +2,8 @@ package org.sebsy.compta.bons;
 
 import jakarta.validation.Valid;
 import java.net.URI;
+import org.springframework.data.domain.*;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,6 +19,11 @@ class BonController {
     @GetMapping("/bons/{numero}")
     BonDto lire(@PathVariable int numero) {
         return service.lire(numero);
+    }
+
+    @GetMapping("/fournisseurs/{id}/bons")
+    Page<BonDto> parFournisseur(@PathVariable Long id, @PageableDefault(sort = "numero") Pageable page) {
+        return service.parFournisseur(id, page);
     }
 
     @PostMapping("/bons")
